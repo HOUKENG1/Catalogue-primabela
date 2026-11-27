@@ -11,18 +11,6 @@ button { background: #e91e63; color: white; border: none; padding: 15px 32px; bo
 button:hover{
     background-color: red;
 }
-@media (min-width: 300px) {
-  .bo {
-    flex-direction: column;
-  }
-  /* Le texte du panier devient plus petit et passe à la ligne */
-  .bo h3,
-  .bo p {
-    font-size: 13px;
-    white-space: normal;
-  }
-}
-
 
 .titre {
     animation: defile-titre 5s linear infinite;
