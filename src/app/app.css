@@ -1,14 +1,15 @@
 
 h1 { text-align: center; font-family: 'Times New Roman', Times, serif; font-size: 30px; }
 .grid { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
-.carte { border: 1px solid #ddd; padding: 15px; border-radius: 10px; width: 350px; text-align: center; margin: 10px; }
+.carte { border: 1px solid #c7c1c1; padding: 15px; border-radius: 10px; width: 350px; text-align: center; margin: 20px; }
 button { background: #e91e63; color: white; border: none; padding: 15px 32px; border-radius: 5px; cursor: pointer; }
 button:hover{
     background-color: red;
 }
-body{
+*{
     margin: 0px;
     padding: 0px;
+    box-sizing: border-box;
 }
 .titre {
     animation: defile-titre 5s linear infinite;
