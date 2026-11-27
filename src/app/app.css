@@ -1,4 +1,9 @@
 
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
 h1 { text-align: center; font-family: 'Times New Roman', Times, serif; font-size: 30px; }
 .grid { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
 .carte { border: 1px solid #c7c1c1; padding: 15px; border-radius: 10px; width: 350px; text-align: center; margin: 20px; }
@@ -6,24 +11,19 @@ button { background: #e91e63; color: white; border: none; padding: 15px 32px; bo
 button:hover{
     background-color: red;
 }
-@media (max-width: 768px) {
+@media (min-width: 300px) {
   .bo {
     flex-direction: column;
   }
   /* Le texte du panier devient plus petit et passe à la ligne */
   .bo h3,
   .bo p {
-    font-size: 16px;
+    font-size: 19px;
     white-space: normal;
-    word-break: break-word;
   }
 }
 
-*{
-    margin: 0px;
-    padding: 0px;
-    box-sizing: border-box;
-}
+
 .titre {
     animation: defile-titre 5s linear infinite;
 }
