@@ -18,7 +18,7 @@ button:hover{
   /* Le texte du panier devient plus petit et passe à la ligne */
   .bo h3,
   .bo p {
-    font-size: 19px;
+    font-size: 13px;
     white-space: normal;
   }
 }
