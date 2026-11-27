@@ -340,17 +340,17 @@
 <!-- * * * * * * * * * * End of Placeholder  * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 <!-- <router-outlet /> -->
- <div style="text-align:center; background:#edbcf1; padding:30px; width: 100%; margin: 0px 0px 0px 0px;">
+ <div style="text-align:center;position: fixed;z-index: 100; background:#edbcf1; padding:30px; width: 100%; margin: 0px 0px 0px 0px;">
   <h3>🛒 Panier : {{ panier.length }} article(s) - Total : {{ totalPanier }} FCFA</h3>
   <!-- <p *ngFor="let item of panier">{{ item.nom }} - {{ item.prix }} FCFA</p> -->
- <p *ngFor="let item of panier; let i = index">
+ <p style="text-align: center;" *ngFor="let item of panier; let i = index">
   {{ item.nom }} - {{ item.prix }} FCFA
   <button (click)="supprimerDuPanier(i)" style="background:red; color:white; border:none; padding:3px 8px; border-radius:5px; cursor:pointer; margin-left:10px">X</button>
 </p>
 
 <button (click)="viderPanier()" style="background:#333; color:white; border:none; padding:8px 15px; border-radius:3px; cursor:pointer; margin-top:10px">Vider le panier</button> 
 </div><br>
-<div style="display: flex; justify-content: center; gap: 3px;">
+<div style="display: flex; justify-content: center; gap: 3px; text-align: center;">
   <img src="logo_nova.png" alt="logo_nova.png" style="width: 80px; height: 80px; margin-top: 25px; " >
  <h1><span style="font-size: 80px; color: red;">N</span>OVA - TECH.</h1>
 </div>
@@ -374,7 +374,7 @@
     <button (click)="ajouterAuPanier(p)">Ajouter</button>
   </div>
 </div><br><br><br><br>
-<div style="align-items: center; background-image: url(PIED.jpg); background-size: cover; height: 100vh; object-fit: cover;"><br><br>
+<div style="align-items: center; background-image: url(PIED.jpg); "><br><br>
   <div style="overflow: hidden; white-space: nowrap;">
   <h1 class="titre" style="display: inline-block; text-align: center;">Enrichir le catalogue :</h1>
   </div>
@@ -383,16 +383,16 @@ padding: 20px;
 max-width: 360px;
 margin: 30px auto;
     background-color: transparent;
-    width: 300px;
+    width: 340px;
     backdrop-filter: blur(5px);
-    height: 350px;
+    height: 390px;
     border-radius: 4px;
     box-shadow: 5px 2px 6px 2px rgb(53, 51, 51);"><br><br>
   <h3 style="  margin: 0px 0px 30px 70px; "><span style="font-size: 40px; color: red;">A</span>joutez un article :</h3>
   <label for="" style="font-weight: bold;  margin: 10px 5px 0px;">Nom de larticle :</label><br>
   <input [(ngModel)]="nouveauNom" placeholder="ex : montre gucci" style="padding:8px;width: 250px;  border-radius: 10px;  margin: 10px 2px 9px;" required><br>
   <label for="" style="font-weight: bold;  margin: 10px 5px 0px;">Prix :</label><br>
-  <input [(ngModel)]="nouveauPrix" type="number" placeholder="Prix" style="padding:5px; width:95px ;margin: 5px 0px 5px;border-radius: 4px;  margin: 10px 2px 9px;" ><br>
+  <input [(ngModel)]="nouveauPrix" type="number" placeholder="Prix" style="padding:5px; width:100px ;margin: 5px 0px 5px;border-radius: 4px;  margin: 10px 2px 9px;" ><br>
   <label for="" style="font-weight: bold;  margin: 10px 2px 0px;">Stock :</label><br>
   <input [(ngModel)]="nouveauStock" type="number" placeholder="Stock" style="padding:5px; width:95px; border-radius: 5px; margin: 10px 5px 0px;"><br>
   <button (click)="ajouterProduit()" style="margin-left:5px; margin: 10px 2px 0px;">Ajouter produit</button>
