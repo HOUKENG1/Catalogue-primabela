@@ -6,7 +6,7 @@
 <!-- * * * * * * * * * Delete the template below * * * * * * * * * -->
 <!-- * * * * * * * to get started with your project! * * * * * * * -->
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-
+<!--
 <style>
   :host {
     --bright-blue: oklch(51.01% 0.274 263.83);
@@ -330,7 +330,7 @@
       </div>
     </div>
   </div>
-</main>
+</main> -->
 
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * * The content above * * * * * * * * * * * * -->
@@ -339,6 +339,68 @@
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * End of Placeholder  * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- <router-outlet /> -->
+ <div style="text-align:center; background:#edbcf1; padding:10px; margin-bottom:20px">
+  <h3>🛒 Panier : {{ panier.length }} article(s) - Total : {{ totalPanier }} FCFA</h3>
+  <!-- <p *ngFor="let item of panier">{{ item.nom }} - {{ item.prix }} FCFA</p> -->
+ <p *ngFor="let item of panier; let i = index">
+  {{ item.nom }} - {{ item.prix }} FCFA
+  <button (click)="supprimerDuPanier(i)" style="background:red; color:white; border:none; padding:3px 8px; border-radius:5px; cursor:pointer; margin-left:10px">X</button>
+</p>
 
+<button (click)="viderPanier()" style="background:#333; color:white; border:none; padding:8px 15px; border-radius:3px; cursor:pointer; margin-top:10px">Vider le panier</button> 
+</div><br>
+<div style="display: flex; justify-content: center; gap: 10px;">
+  <img src="logo_nova.png" alt="logo_nova.png" style="width: 95px; height: 95px; margin-top: 25px; " >
+ <h1><span style="font-size: 90px; color: red;">N</span>OVA - TECH.</h1>
+</div>
+<br>
+ <div style="text-align:center; margin-bottom:20px">
+  <input [(ngModel)]="recherche" placeholder="Rechercher un article..." style="padding:8px; width: 80% ; border-radius: 10px ;margin: 5px 0px 5px;" required>
+  <br><br>
+  <label style="margin-left:10px">
+    <input type="checkbox" [(ngModel)]="seulementDispo"> Seulement disponibles
+  </label>
+</div><br>
+<p style="text-align: center; font-size: 40px;">Consultez nos differents articles en stock !!</p><br>
+<div class="grid">
+  <!-- <div class="carte" *ngFor="let p of produits"> -->
+  <div class="carte" *ngFor="let p of produitsFiltres">
+    <img [src]="p.image" style="width: 75%;">
+    <h3>{{ p.nom }}</h3><br>
+    <p>Prix: {{ p.prix }} FCFA</p>
+    <p *ngIf="p.stock > 0">Stock: {{ p.stock }} - Disponible</p>
+    <p *ngIf="p.stock === 0" style="color:red">Rupture de stock</p><br>
+    <button (click)="ajouterAuPanier(p)">Ajouter</button>
+  </div>
+</div><br><br><br><br>
+<div style="align-items: center; background-image: url(PIED.jpg); background-size: cover; height: 100vh; object-fit: cover;"><br><br>
+  <div style="overflow: hidden; white-space: nowrap;">
+  <h1 class="titre" style="display: inline-block; text-align: center;">Enrichir le catalogue :</h1>
+  </div>
+<div style=" 
+padding: 20px;
+max-width: 360px;
+margin: 30px auto;
+    background-color: transparent;
+    width: 330px;
+    backdrop-filter: blur(5px);
+    height: 350px;
+    border-radius: 4px;
+    box-shadow: 5px 2px 6px 2px rgb(53, 51, 51);"><br><br>
+  <h3 style="  margin: 0px 0px 30px 80px; "><span style="font-size: 40px; color: red;">A</span>joutez un article :</h3>
+  <label for="" style="font-weight: bold;  margin: 10px 5px 0px;">Nom de larticle :</label><br>
+  <input [(ngModel)]="nouveauNom" placeholder="ex : montre gucci" style="padding:8px;width: 300px;  border-radius: 10px;  margin: 10px 5px 9px;" required><br>
+  <label for="" style="font-weight: bold;  margin: 10px 5px 0px;">Prix :</label><br>
+  <input [(ngModel)]="nouveauPrix" type="number" placeholder="Prix" style="padding:5px; width:95px ;margin: 5px 0px 5px;border-radius: 4px;  margin: 10px 5px 9px;" ><br>
+  <label for="" style="font-weight: bold;  margin: 10px 5px 0px;">Stock :</label><br>
+  <input [(ngModel)]="nouveauStock" type="number" placeholder="Stock" style="padding:5px; width:95px; border-radius: 5px; margin: 10px 5px 0px;"><br>
+  <button (click)="ajouterProduit()" style="margin-left:5px; margin: 10px 5px 0px;">Ajouter produit</button>
+</div>
+<br><br>
 
-<router-outlet />
+ <p style="text-align: center;">
+    <b>© <span id="annee"> NOVA - TECH 2026 </span>     Feudjio     Houkeng      Arnauld .</b>
+  </p>
+</div>
+
